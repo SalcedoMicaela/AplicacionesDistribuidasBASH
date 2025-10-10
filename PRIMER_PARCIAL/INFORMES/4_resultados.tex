@@ -1,38 +1,81 @@
 \chapter{Resultados}
-\section{Análisis descriptivo}
-Presentación de resultados...
 
-\begin{table}[h]
-\centering
-\begin{threeparttable}
-\caption{Ejemplo de tabla de resultados}
-\begin{tabular}{lcc}
-\toprule
-\textbf{Variable} & \textbf{Grupo A} & \textbf{Grupo B} \\
-\midrule
-Edad & 25.4 (3.2) & 26.1 (2.9) \\
-Puntuación & 78.5 (10.2) & 82.3 (8.7) \\
-\bottomrule
-\end{tabular}
-\begin{tablenotes}
-\item \small \textit{Fuente:} Elaboración propia basada en los datos de \cite{zoph2018learning}
-\end{tablenotes}
-\end{threeparttable}
-\label{tab:ejemplo}
-\end{table}
+\section{Análisis Descriptivo de la Implementación}
 
-\noindent Finalmente, presenta la exactitud obtenida por estas 4 técnicas en la Figura \ref{fig:gavali1}, donde se observa que las redes neuronales obtienen una mejor exactitud con respecto a las otras 3 técnicas.
+Los resultados obtenidos confirman la correcta implementación y funcionalidad del Servidor DNS (BIND9) en el Ubuntu Server y del Servidor Web en el Ubuntu Desktop, demostrando la resolución de nombre de dominio y el acceso al contenido que en este caso es la página web con los nombres de los integrantes del equipo.
+
+\subsection{Verificación del Servicio DNS (VM1 - Ubuntu Server)}
+
+El Servidor DNS se implementó en la VM1. Tras la configuración de la zona \texttt{hersalbonand.local} y la especificación de los registros \texttt{A} que es el Addresss Record las cuales son las entradas que asocian el nombre de dominio a una direccion iPv4 para apuntar al Servidor Web, se verificó el estado del servicio BIND9.
+
+\begin{enumerate}
+    \item \textbf{Estado del Servicio BIND9:} El comando de verificación de status BIND9 mostró que el servicio \texttt{named} (BIND Domain Name Server) se encuentra en estado \texttt{active (running)}, asegurando su disponibilidad para atender consultas DNS.
+    \begin{figure}[H]
+        \begin{center}
+            % 
+            \includegraphics[width=0.8\textwidth]{imagenes/5.png}
+        \end{center}
+        \caption{Verificación del estado activo (\texttt{running}) del servicio \texttt{named} en VM1.}
+        \label{fig:bind_status}
+    \end{figure}
+\end{enumerate}
+
+\subsection{Disponibilidad del Servicio Web (VM2 - Ubuntu Desktop)}
+
+El Servidor Web se desplegó en la VM2 en la maquina que tiene Ubuntu Desktop utilizando un servidor HTTP simple de Python.
+
+\begin{enumerate}
+    \item \textbf{Contenido HTML Servido:} La página de prueba \texttt{index.html} tiene los nombres de los integrantes del laboratorio.
+    \begin{figure}[H]
+        \begin{center}
+            % 
+            \includegraphics[width=0.8\textwidth]{imagenes/2.png}
+        \end{center}
+        \caption{Contenido HTML del archivo \texttt{index.html} realizado en la VM2.}
+        \label{fig:html_code}
+    \end{figure}
+    
+    \item \textbf{Inicio del Servidor HTTP:} Se inició el servidor HTTP de Python en el puerto 80, confirmando que el contenido estaba disponible para recibir peticiones.
+    \begin{figure}[H]
+        \begin{center}
+            % 
+            \includegraphics[width=0.7\textwidth]{imagenes/4.png}
+        \end{center}
+        \caption{Confirmación del servidor HTTP en ejecución en el puerto 80 de VM2.}
+        \label{fig:web_server_start}
+    \end{figure}
+\end{enumerate}
+
+\section{Pruebas de Resolución DNS y Acceso Multi-Cliente}
+
+Se realizaron pruebas de conectividad y resolución desde múltiples clientes para validar la infraestructura DNS.
+
+\subsection{Acceso desde VM3 (Kali Linux)}
+
+El cliente principal (VM3) se configuró para usar el Servidor DNS (VM1). La prueba de acceso por dominio (\texttt{hersalbonand.local}) desde el navegador de la VM3 resultó exitosa.
+
 \begin{figure}[H]
     \begin{center}
-  \includegraphics[width=0.8\textwidth]{imagenes/resultados.png}\\
-  \end{center}
-  \caption{Resultados de exactitud para la clasificación de imágenes.}
-  \label{fig:gavali1}  
-  \textit{Fuente.} Tomado del trabajo de \cite{zoph2018learning}
+        % 
+        \includegraphics[width=0.9\textwidth]{imagenes/3.png}
+    \end{center}
+    \caption{Acceso exitoso al Servidor Web desde VM3 (Kali Linux) a través del dominio, verificando la cadena DNS $\rightarrow$ HTTP.}
+    \label{fig:web_access_success}
 \end{figure}
 
+\subsection{Acceso Adicional desde la Máquina Local (Arch Linux)}
 
-\section{Análisis inferencial}
-Resultados de pruebas estadísticas...
+Como actividad adicional, se verificó la resolución y el acceso desde el Host físico, un sistema operativo **Arch Linux**. Para esto, se configuró temporalmente el Host para que utilizara la IP del Servidor DNS (VM1) en sus ajustes de red.
 
+El acceso al dominio \texttt{hersalbonand.local} desde el Host (Arch Linux) fue **exitoso**, cargando la misma página web. Este resultado demuestra la **correcta configuración de red entre el entorno virtualizado y la máquina anfitriona**, asegurando que el servicio DNS es accesible desde un punto fuera de la red interna de las VMs de la práctica.
 
+\begin{figure}[H]
+    \begin{center}
+        % AQUÍ DEBES INSERTAR LA IMAGEN QUE DEMUESTRA EL ACCESO DESDE ARCH LINUX
+        \includegraphics[width=0.9\textwidth]{imagenes/16.png} % Asegúrate de que la ruta y el nombre del archivo sean correctos
+    \end{center}
+    \caption{Verificación exitosa del acceso al dominio \texttt{hersalbonand.local} desde el navegador de la máquina local (Arch Linux).}
+    \label{fig:web_access_arch}
+\end{figure}
+
+\noindent Los resultados verifican que la implementación de la infraestructura DNS con BIND9 en un entorno virtualizado cumplió con el objetivo de permitir la resolución de nombres de dominio y que el servicio es robusto para clientes tanto internos como externos (Host).

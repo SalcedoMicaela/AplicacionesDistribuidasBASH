@@ -1,6 +1,22 @@
 \chapter{Conclusiones}
-\section{Conclusiones principales}
-Resumen de las conclusiones más importantes...
 
-\section{Recomendaciones}
-Recomendaciones para futuras investigaciones o aplicaciones prácticas...
+\section{Conclusiones Principales del Laboratorio}
+
+La implementación de un Servidor DNS (BIND9) y la integración de servicios en el entorno virtualizado permitieron validar el flujo completo de la resolución de nombres de dominio y alcanzar los objetivos propuestos. Los aprendizajes clave y las conclusiones obtenidas son:
+
+\begin{itemize}
+    \item \textbf{Verificación Funcional Exitosa:} Se demostró que el Servidor DNS configurado en la VM1 es plenamente operativo, resolviendo el dominio \texttt{hersalbonand.local} a la dirección IPv4 del Servidor Web (VM2). Esto se confirmó con el acceso exitoso desde la VM3 (Kali Linux) y, de forma adicional, desde el Host físico (Arch Linux), validando la conectividad y el servicio a través de diferentes segmentos de la red.
+    \item \textbf{Dominio de la Configuración BIND9:} El proceso práctico consolidó la comprensión de los archivos críticos de BIND9, especialmente la declaración de la zona maestra en \texttt{named.conf.local} y la correcta sintaxis y uso de los \textbf{Registros A (Address Record)} dentro del archivo de zona para mapear nombres a direcciones IP.
+    \item \textbf{Arquitectura de Red Distribuida:} La configuración de tres máquinas virtuales independientes, cada una con un rol específico (DNS, Web, Cliente), simuló con éxito una arquitectura de red distribuida simple. Esto destacó la interdependencia de los servicios de infraestructura (DNS) y aplicación (HTTP).
+    \item \textbf{Importancia del \texttt{resolv.conf}:} Se reafirmó el rol esencial del archivo \texttt{/etc/resolv.conf} en los sistemas operativos Unix/Linux, el cual actúa como la puerta de enlace para las consultas DNS al dirigir a los clientes hacia el servidor de nombres correcto (VM1).
+\end{itemize}
+
+\section{Importancia del DNS en Entornos de Red}
+
+El laboratorio enfatiza la posición central del Sistema de Nombres de Dominio (DNS) como columna vertebral de la comunicación en redes modernas:
+
+\begin{itemize}
+    \item \textbf{Usabilidad y Navegación:} El DNS es fundamental para la usabilidad, ya que permite a los usuarios acceder a recursos de red (como un sitio web) a través de nombres memorables en lugar de complejas secuencias numéricas (direcciones IP).
+    \item \textbf{Abstracción y Escalabilidad:} Actúa como una capa de abstracción. Si la dirección IP del Servidor Web (VM2) necesitara cambiar por razones de mantenimiento o escalabilidad, solo se requeriría actualizar el Registro A en el Servidor DNS (VM1); los clientes continuarían accediendo al recurso con el mismo nombre de dominio.
+    \item \textbf{Servicio Crítico de Localización:} En cualquier entorno profesional, el DNS no solo resuelve sitios web, sino que también localiza servicios de correo (\texttt{MX}), servidores de directorios (\texttt{SRV}) y otros recursos esenciales, siendo un punto de falla crítico para la operatividad de toda la red.
+\end{itemize}
