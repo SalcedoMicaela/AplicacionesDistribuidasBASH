@@ -1,0 +1,19 @@
+\chapter*{Anexos}
+\thispagestyle{empty}
+\markboth{ANEXOS}{ANEXOS} % Encabezados consistentes
+
+% Configuración local para hipervínculos
+\makeatletter
+\newcommand{\sectionanchored}[2]{%
+  \section*{#1}%
+  \hypertarget{sec:\thesection}{} % Crea ancla
+  \addcontentsline{toc}{section}{\protect\numberline{}#1}%
+}
+\makeatother
+
+% Secciones con hipervínculos
+\sectionanchored{Instrumentos Utilizados}{sec:instrumentos}
+Descripción de los instrumentos...
+
+\sectionanchored{Datos Adicionales}{sec:datos}
+Tablas complementarias...
