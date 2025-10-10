@@ -1,0 +1,16 @@
+# LaTeX generated files
+*.aux
+*.log
+*.pdf
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.nav
+*.snm
+*.vrb
