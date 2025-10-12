@@ -46,10 +46,63 @@ El Servidor Web se desplegó en la VM2 en la maquina que tiene Ubuntu Desktop ut
     \end{figure}
 \end{enumerate}
 
-\section{Pruebas de Resolución DNS y Acceso Multi-Cliente}
+\chapter{Pruebas de Conectividad}
 
-Se realizaron pruebas de conectividad y resolución desde múltiples clientes para validar la infraestructura DNS.
+Para verificar el correcto funcionamiento del servidor DNS y la conectividad entre las máquinas, se realizaron pruebas de ping desde diferentes sistemas dentro del entorno de laboratorio.
 
+\section{Prueba desde el Servidor Web (Ubuntu Desktop)}
+Desde la máquina que actúa como servidor web (Ubuntu Desktop), se ejecutó el comando:
+\begin{verbatim}
+ping hersalbonand.local
+\end{verbatim}
+\begin{figure}[H]
+    \begin{center}
+        % 
+        \includegraphics[width=0.9\textwidth]{imagenes/a18.png}
+    \end{center}
+    \caption{La respuesta fue exitosa, confirmando que el servidor puede resolver su propio dominio y que la configuración DNS interna es correcta.
+}
+    \label{fig:web_access_success}
+\end{figure}
+
+\section{Prueba desde la Máquina Cliente (Kali Linux)}
+Desde la máquina cliente (Kali Linux), se realizó:
+\begin{verbatim}
+ping hersalbonand.local
+\end{verbatim}
+\begin{figure}[H]
+    \begin{center}
+        % 
+        \includegraphics[width=0.9\textwidth]{imagenes/a19.png}
+    \end{center}
+    \caption{El ping respondió correctamente, mostrando que la máquina cliente puede comunicarse con el servidor y resolver el nombre de dominio mediante el servicio DNS configurado.
+}
+    \label{fig:web_access_success}
+\end{figure}
+
+\section{Prueba desde la Máquina Física }
+Finalmente, se probó la conectividad desde la máquina física, configurando temporalmente la IP del servidor DNS (VM1) en los ajustes de red del host.  
+Se ejecutó:
+\begin{verbatim}
+ping hersalbonand.local
+\end{verbatim}
+\begin{figure}[H]
+    \begin{center}
+        % 
+        \includegraphics[width=0.9\textwidth]{imagenes/a20.png}
+    \end{center}
+    \caption{La prueba fue exitosa, lo que demuestra que el servidor DNS es accesible desde fuera del entorno virtualizado y que el servicio funciona de manera correcta para clientes externos.}
+    \label{fig:web_access_success}
+\end{figure}
+
+
+Estas pruebas confirman que:
+\begin{itemize}
+    \item El servidor DNS está correctamente configurado.
+    \item Las máquinas virtuales pueden comunicarse entre sí y con el servidor.
+    \item El servicio DNS es accesible desde la máquina física, mostrando la robustez y portabilidad del entorno implementado.
+\end{itemize}
+\newpage
 \subsection{Acceso desde VM3 (Kali Linux)}
 
 El cliente principal (VM3) se configuró para usar el Servidor DNS (VM1). La prueba de acceso por dominio (\texttt{hersalbonand.local}) desde el navegador de la VM3 resultó exitosa.
@@ -57,7 +110,7 @@ El cliente principal (VM3) se configuró para usar el Servidor DNS (VM1). La pru
 \begin{figure}[H]
     \begin{center}
         % 
-        \includegraphics[width=0.9\textwidth]{imagenes/3.png}
+        \includegraphics[width=0.5\textwidth]{imagenes/3.png}
     \end{center}
     \caption{Acceso exitoso al Servidor Web desde VM3 (Kali Linux) a través del dominio, verificando la cadena DNS $\rightarrow$ HTTP.}
     \label{fig:web_access_success}
@@ -65,17 +118,34 @@ El cliente principal (VM3) se configuró para usar el Servidor DNS (VM1). La pru
 
 \subsection{Acceso Adicional desde la Máquina Local (Arch Linux)}
 
-Como actividad adicional, se verificó la resolución y el acceso desde el Host físico, un sistema operativo **Arch Linux**. Para esto, se configuró temporalmente el Host para que utilizara la IP del Servidor DNS (VM1) en sus ajustes de red.
+Como actividad adicional, se verificó la resolución y el acceso desde el Host físico, un sistema operativo Arch Linux. Para esto, se configuró temporalmente el Host para que utilizara la IP del Servidor DNS (VM1) en sus ajustes de red.
 
-El acceso al dominio \texttt{hersalbonand.local} desde el Host (Arch Linux) fue **exitoso**, cargando la misma página web. Este resultado demuestra la **correcta configuración de red entre el entorno virtualizado y la máquina anfitriona**, asegurando que el servicio DNS es accesible desde un punto fuera de la red interna de las VMs de la práctica.
+El acceso al dominio \texttt{hersalbonand.local} desde el Host (Arch Linux) fue exitoso, cargando la misma página web. Este resultado demuestra la correcta configuración de red entre el entorno virtualizado y la máquina anfitriona, asegurando que el servicio DNS es accesible desde un punto fuera de la red interna de las VMs de la práctica.
 
 \begin{figure}[H]
     \begin{center}
-        % AQUÍ DEBES INSERTAR LA IMAGEN QUE DEMUESTRA EL ACCESO DESDE ARCH LINUX
-        \includegraphics[width=0.9\textwidth]{imagenes/16.png} % Asegúrate de que la ruta y el nombre del archivo sean correctos
+        
+        \includegraphics[width=0.5\textwidth]{imagenes/16.png} 
     \end{center}
     \caption{Verificación exitosa del acceso al dominio \texttt{hersalbonand.local} desde el navegador de la máquina local (Arch Linux).}
     \label{fig:web_access_arch}
 \end{figure}
 
 \noindent Los resultados verifican que la implementación de la infraestructura DNS con BIND9 en un entorno virtualizado cumplió con el objetivo de permitir la resolución de nombres de dominio y que el servicio es robusto para clientes tanto internos como externos (Host).
+
+\subsection{Acceso Adicional desde la Máquina Local (Windows 11)}
+
+Como actividad adicional, se verificó la resolución y el acceso desde el Host físico, un sistema operativo Windows 11. Para esto, se configuró temporalmente la máquina local para que utilizara la IP del Servidor DNS (VM1) en sus ajustes de red.
+
+El acceso al dominio \texttt{hersalbonand.local} desde la máquina Windows 11 fue exitoso, mostrando la página web correctamente. Para comprobar el funcionamiento se ajustó temporalmente el diseño de la prueba (configuración de la red y del navegador), lo que permitió verificar que el servicio DNS funcionaba de manera correcta y consistente.
+
+\begin{figure}[H]
+    \begin{center}
+       
+        \includegraphics[width=0.9\textwidth]{imagenes/17.png} 
+    \end{center}
+    \caption{Verificación exitosa del acceso al dominio \texttt{hersalbonand.local} desde el navegador de la máquina local (Windows 11).}
+    \label{fig:web_access_win11}
+\end{figure}
+
+\noindent Los resultados confirman que la implementación de la infraestructura DNS con BIND9 en un entorno virtualizado cumplió con el objetivo de permitir la resolución de nombres de dominio y que el servicio es accesible y robusto tanto para clientes internos (VMs) como externos (Host físico).

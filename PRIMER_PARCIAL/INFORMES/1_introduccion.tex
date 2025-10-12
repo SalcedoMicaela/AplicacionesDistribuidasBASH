@@ -1,18 +1,10 @@
 \chapter{Introducción}
 \section{Contexto}
-Texto de introducción aquí...
-Todo deb estar citado correctamente \cite{doe2023}
 
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=0.8\textwidth]{imagenes/soa.png}
-  \caption{Descripción de la figura}
-  \figsource{Adaptado de Smith (2022) y \cite{doe2023}}
-  \label{fig:ejemplo}
-\end{figure}
+
+Este proyecto aborda la implementación práctica de un \textbf{Servidor de Nombres de Dominio (DNS)} dentro de un entorno de red virtual \textbf{aislado y controlado}, utilizando \textbf{VirtualBox} como plataforma. La infraestructura consta de roles definidos: un \textbf{Servidor DNS} corriendo \textbf{BIND} sobre \textbf{Ubuntu Server} para gestionar la \textbf{Zona de Autoridad Primaria} del dominio \texttt{hersalbonand.local}; un servidor web alojado en \textbf{Ubuntu Desktop}; y dos clientes de prueba, la máquina virtual \textbf{Kali Linux} y una \textbf{máquina física con Arch Linux}.
 
 \section{Justificación}
-Texto de justificación aquí...
 
-\section{Objetivos del estudio}
-Breve mención de los objetivos (detallados en el capítulo siguiente)...
+La implementación de un \textbf{Servidor de Nombres de Dominio (DNS)} en un entorno de \textbf{virtualización} es esencial para comprender los fundamentos de cualquier infraestructura de red moderna. La elección de \textbf{VirtualBox} y sistemas operativos heterogéneos (\textbf{Ubuntu Server, Ubuntu Desktop, Kali Linux} y \textbf{dowsWin}) justifica el estudio como un ejercicio práctico y realista de interconectividad. Este proyecto permite aislar y probar la configuración crítica del software \textbf{BIND} sin afectar redes productivas. Además, la necesidad de configurar la \textbf{resolución de nombres} para el dominio local \texttt{hersalbonand.local}, y verificar esta funcionalidad desde distintas plataformas de cliente, subraya la importancia de esta habilidad en la administración de sistemas. 
+

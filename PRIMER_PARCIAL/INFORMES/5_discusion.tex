@@ -1,9 +1,15 @@
 \chapter{Discusión}
+
 \section{Interpretación de resultados}
-Discusión de los hallazgos principales...
+Se logró implementar exitosamente el servidor DNS en el entorno virtualizado. Todos los servicios configurados funcionaron correctamente, y la resolución de nombres de dominio se realizó según lo esperado. Además, aplicando la misma configuración, es posible probar el servidor desde una máquina física con Windows, lo que demuestra la portabilidad y replicabilidad del sistema implementado.
 
 \section{Comparación con literatura previa}
-Cómo se relacionan los resultados con estudios anteriores...
+Los resultados obtenidos son consistentes con los estudios previos en la configuración de servidores DNS y la resolución de nombres en entornos virtualizados. La necesidad de configurar diferentes tipos de redes (NAT y Host-Only) para las máquinas virtuales coincide con las recomendaciones de la literatura sobre pruebas de servidores en entornos híbridos virtual-físicos.
 
 \section{Limitaciones}
-Limitaciones del estudio...
+Algunas limitaciones encontradas durante la implementación incluyen:
+\begin{itemize}
+    \item Se requirió configurar dos tipos de redes en las máquinas virtuales (NAT y Host-Only) para garantizar que tuvieran acceso a Internet y pudieran conectarse al servidor.
+    \item Las pruebas en la máquina física dependen de la correcta configuración de la red y del firewall de Windows.
+    \item La replicación exacta del entorno virtualizado puede variar según la versión del software de virtualización y del sistema operativo.
+\end{itemize}
