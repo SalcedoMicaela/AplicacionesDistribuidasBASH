@@ -1,12 +1,230 @@
 \chapter{Metodología}
 \section{Diseño de investigación}
-Descripción del diseño...
+
+La arquitectura implementada sigue un modelo de \textbf{tres capas distribuidas} en máquinas virtuales independientes, permitiendo la separación de servicios y facilitando la administración, mantenimiento y escalabilidad del sistema. Este diseño permite evaluar la interoperabilidad entre diferentes componentes de red y validar el correcto funcionamiento de los protocolos DNS y HTTP en un entorno virtualizado.
+
+El diseño contempla los siguientes componentes principales:
+
+\begin{itemize}
+    \item \textbf{Capa de Infraestructura de Red:} Implementada mediante \textbf{VirtualBox}, configurando una red \textbf{Host-only} ($\mathtt{192.168.56.0/24}$) con servidor DHCP integrado que proporciona direccionamiento IP dinámico en el rango $\mathtt{192.168.56.101}$ a $\mathtt{192.168.56.254}$. La configuración de red incluye dos adaptadores por máquina virtual: uno en modo \textbf{NAT} para conectividad externa (``NatNetwork'') y otro en modo \textbf{Host-only} para la red interna (``vboxnet0'').
+    \begin{figure}[h!]
+        \centering
+        \caption{ Configuración de red VirtualBox ($\mathtt{vboxnet0}$) y configuración de DHCP.}
+         \includegraphics[width=0.5\textwidth]{imagenes/jsbh.jpeg} % Reemplazar con el nombre de archivo de la imagen
+        \label{fig:infraestructura}
+    \end{figure}
+
+    \item \textbf{Capa de Servicios DNS:} Servidor autoritativo \textbf{BIND9} configurado como servidor maestro para el dominio ``hersalbonand.local'', proporcionando resolución de nombres tanto directa como inversa. Esta capa es fundamental para la traducción de nombres de dominio a direcciones IP dentro de la red local.
+
+    \item \textbf{Capa de Cliente:} Máquinas virtuales configuradas como clientes DNS que utilizan los servicios de resolución de nombres para acceder a los recursos de red mediante nombres de dominio en lugar de direcciones IP.
+  
+\end{itemize}
 
 \section{Participantes}
-Descripción de la muestra...
+
+La infraestructura desarrollada involucra \textbf{tres máquinas virtuales independientes} (VM1, VM2, VM3), cada una cumpliendo roles específicos dentro de la arquitectura de red:
+
+\begin{description}
+    \item[VM1 (Servidor DNS - BIND9):]
+        \begin{itemize}
+
+            \item \textbf{Sistema Operativo:} Arch Linux
+            \item \textbf{Rol:} Servidor DNS autoritativo
+            \item \textbf{Dirección IP:} \texttt{192.168.56.10}
+            \item \textbf{Hostname:} \texttt{ns1.hersalbonand.local}
+            \item \textbf{Recursos asignados:} Controlador SATA, adaptadores de red Intel PRO/1000 MT Desktop
+            \item \textbf{Función:} Proporcionar servicios de resolución de nombres para el dominio \texttt{hersalbonand.local}
+        \end{itemize}
+    \begin{figure}[h!]
+        \centering
+        \caption{Especificaciones VM1 }
+          \includegraphics[width=0.8\textwidth]{imagenes/jsbh2.jpeg} % Reemplazar con el nombre de archivo de la imagen
+        \label{fig:vm1_specs}
+    \end{figure}
+
+    \item[VM2 (Servidor Web):]
+        \begin{itemize}
+            \item \textbf{Sistema Operativo:} Ubuntu Server
+            \item \textbf{Rol:} Servidor HTTP
+            \item \textbf{Dirección IP:} \texttt{192.168.56.20} (asignación observada en zona DNS)
+            \item \textbf{Hostname:} \texttt{www.hersalbonand.local}
+            \item \textbf{Servidor DNS configurado:} \texttt{10.0.2.15} (inicialmente \texttt{127.0.0.1})
+            \item \textbf{Función:} Alojar aplicación web "Aplicaciones distribuidas" con información del equipo de desarrollo
+        \end{itemize}
+      \begin{figure}[h!]
+        \centering
+        \caption{Especificaciones VM2 }
+          \includegraphics[width=0.5\textwidth]{imagenes/jsbh3.jpeg} % Reemplazar con el nombre de archivo de la imagen
+        \label{fig:vm1_specs}
+    \end{figure}
+    \vspace{10mm}
+    
+    \item[VM3 (Cliente - Kali Linux):]
+        \begin{itemize}
+            \item \textbf{Sistema Operativo:} Kali Linux
+            \item \textbf{Rol:} Cliente DNS y navegación web
+            \item \textbf{Dirección IP:} Asignada por DHCP
+            \item \textbf{Servidor DNS configurado:} \texttt{10.0.2.15}
+            \item \textbf{Función:} Validar la resolución DNS y acceso a servicios web
+        \end{itemize}
+\end{description}
+
+\subsection{Integrantes del Proyecto}
+
+Los integrantes del proyecto responsables del desarrollo e implementación son:
+
+\begin{itemize}
+    \item Axel Herrera
+    \item Jairo Bonilla
+    \item Mika Salcedo
+    \item Alejandro Andrade
+\end{itemize}
 
 \section{Instrumentos}
-Descripción de los instrumentos utilizados...
+\subsection{3.3 Instrumentos}
+
+La implementación del proyecto requirió diversos instrumentos tecnológicos, tanto a nivel de software como de configuración, detallados a continuación:
+
+\begin{description}
+    \item[\textbf{Plataforma de Virtualización:}]
+    \begin{itemize}
+        \item \textbf{VirtualBox:} Software de virtualización tipo 2 (\emph{hosted hypervisor}) utilizado para crear y gestionar las máquinas virtuales.
+        \item \textbf{Configuración Específica:}
+        \begin{itemize}
+            \item Controlador de almacenamiento: \textbf{IDE} con discos virtuales de 15GB (\emph{Normal, 15.00 GB}).
+            \item Controlador de audio: \textbf{ICH AC97}.
+            \item Controlador USB: \textbf{OHCI, EHCI}.
+            \item Red \textbf{NAT} (``NatNetwork'') con prefijo \textbf{IPv4 $\mathtt{192.168.56.1/24}$}.
+            \item Red \textbf{Host-only} (``vboxnet0'') con servidor \textbf{DHCP habilitado}.
+        \end{itemize}
+    \end{itemize}
+
+
+    \item[\textbf{Software de Servidor DNS:}]
+    \begin{itemize}
+        \item \textbf{BIND9} (Berkeley Internet Name Domain, versión 9): Servidor DNS de código abierto más ampliamente utilizado en Internet.
+        \item \textbf{Paquetes instalados:} \texttt{bind9-utils}, \texttt{bind9-doc}, \texttt{bind9}, \texttt{dnsutils} (todos en versión $\mathtt{1:9.18.39}$).
+    \end{itemize}
+
+
+    \item[\textbf{Archivos de Configuración Utilizados:}]
+    \begin{itemize}
+        \item \texttt{/etc/bind/named.conf.options}: Configuración global del servidor DNS con opciones de \textbf{recursión}, \textbf{forwarders} ($\mathtt{8.8.8.8}$, $\mathtt{8.8.4.4}$), y directivas de escucha.
+        \item \texttt{/etc/bind/named.conf.local}: Definición de \textbf{zonas locales} para el dominio \texttt{hersalbonand.local}.
+        \item \texttt{/etc/bind/zones/db.hersalbonand.local}: Archivo de \textbf{zona maestro} con registros SOA, NS, A para el dominio.
+        \item \texttt{/etc/resolv.conf}: Configuración del resolvedor DNS en el servidor.
+    \end{itemize}
+
+\end{description}
 
 \section{Procedimiento}
-Descripción detallada del procedimiento...
+
+El procedimiento de implementación se ejecutó siguiendo una metodología secuencial estructurada en cinco fases principales.
+
+\textbf{Fase 1: Preparación del Entorno de Virtualización}
+
+\textbf{1.1 Configuración de VirtualBox:}  
+Se configuró el hipervisor VirtualBox con los siguientes parámetros de red:
+
+\begin{itemize}
+    \item Creación de red NAT ``NatNetwork'' con prefijo 192.168.56.1/24.
+    \item Configuración de servidor DHCP integrado:
+    \begin{itemize}
+        \item Dirección del servidor: 192.168.56.100
+        \item Máscara de red: 255.255.255.0
+        \item Rango de direcciones: 192.168.56.101 - 192.168.56.254
+    \end{itemize}
+    \item Creación de adaptador Host-only ``vboxnet0'' para comunicación interna.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{imagenes/jsbh2.jpeg}
+    \caption{Configuración del servidor DHCP y red NAT}
+\end{figure}
+
+\textbf{1.2 Aprovisionamiento de Máquinas Virtuales:}  
+Se crearon tres máquinas virtuales (\texttt{vs1}, \texttt{vm1}, \texttt{kali-linux}) con las siguientes especificaciones:
+
+\begin{itemize}
+    \item Disco virtual: 15GB por VM
+    \item Controlador de almacenamiento: IDE/SATA
+    \item Adaptador de red 1: NAT Network (``NatNetwork'')
+    \item Adaptador de red 2: Host-only Adapter (``vboxnet0'')
+    \item Memoria RAM: según recursos disponibles del host
+\end{itemize}
+
+
+
+\textbf{Fase 2: Instalación y Configuración del Servidor DNS (VM1)}
+
+\textbf{2.1 Instalación de BIND9 en Arch Linux:}  
+Se instalaron los siguientes paquetes: \texttt{bind9-utils}, \texttt{bind9-doc}, \texttt{dns-root-data}, \texttt{bind9-libs} y \texttt{bind9-dnsutils}.
+
+
+
+\textbf{2.2 Configuración Global del Servidor DNS:}  
+Se editó \texttt{/etc/bind/named.conf.options} configurando:
+
+\begin{itemize}
+    \item \texttt{recursion yes} para habilitar consultas recursivas.
+    \item \texttt{allow-query} para las redes autorizadas: 10.0.2.0/24 y 192.168.56.0/24.
+    \item \texttt{forwarders} hacia servidores DNS públicos de Google.
+    \item \texttt{listen-on} en múltiples interfaces IP.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{imagenes/jsbh4.jpeg}
+    \caption{Configuración del servidor DHCP y red NAT}
+\end{figure}
+
+\textbf{2.3 Configuración de Zona Local:}  
+Se editó \texttt{/etc/bind/named.conf.local} para declarar la zona \texttt{hersalbonand.local}.
+
+\textbf{2.4 Creación del Archivo de Zona:}  
+Se creó \texttt{/etc/bind/zones/db.hersalbonand.local} con registros:
+
+\begin{itemize}
+    \item \textbf{SOA}: Define el servidor autoritativo (\texttt{ns1}) y parámetros temporales.
+    \item \textbf{NS}: Especifica \texttt{ns1.hersalbonand.local} como servidor de nombres.
+    \item \textbf{A}: Mapeos de nombres a direcciones IPv4 para \texttt{ns1}, dominio raíz (@) y \texttt{www}.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{imagenes/jsbh5.jpeg}
+    \caption{Archivo de zona DNS \texttt{db.hersalbonand.local}}
+\end{figure}
+
+\textbf{2.5 Activación del Servicio:}  
+Se verificó el estado de \texttt{named.service}: estado \texttt{Running}, PID 2203, usuario \texttt{bind}, memoria 23.3M, funcionamiento continuo.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{imagenes/jsbh6.jpeg}
+    \caption{Estado del servicio BIND9}
+\end{figure}
+
+\textbf{Fase 3: Configuración del Servidor Web (VM2)}
+
+\textbf{3.1 Preparación del Contenido Web:}  
+Se creó el archivo \texttt{/Desktop/WebServer/index.html} con la estructura requerida.
+
+
+
+\textbf{3.2 Configuración del Resolvedor DNS:}  
+Se modificó \texttt{/etc/resolv.conf} para que el servidor web utilice el DNS configurado en VM1.
+
+
+
+\textbf{3.3 Despliegue del Servidor HTTP:}  
+Se inició un servidor HTTP en el puerto 80:
+
+
+\textbf{Fase 4: Configuración del Cliente DNS (VM3 - Kali Linux)}
+
+\textbf{4.1 Configuración del Resolvedor:}  
+Se editó \texttt{/etc/resolv.conf} para dirigir todas las consultas DNS hacia VM1.
+
+
